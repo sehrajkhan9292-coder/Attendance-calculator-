@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attendance Calculator | SEHRAJ KHAN</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+    padding:20px;
+}
+
+body::before,
+body::after{
+    content:"";
+    position:fixed;
+    width:420px;
+    height:420px;
+    border-radius:50%;
+    filter:blur(120px);
+    z-index:-1;
+}
+
+body::before{
+    background:#00ffe7;
+    top:-120px;
+    left:-120px;
+}
+
+body::after{
+    background:#ff00e0;
+    bottom:-120px;
+    right:-120px;
+}
+
+.container{
+    width:100%;
+    max-width:520px;
+    padding:40px 36px;
+    border-radius:26px;
+    background:rgba(255,255,255,0.09);
+    backdrop-filter:blur(18px);
+    box-shadow:0 30px 60px rgba(0,0,0,0.6);
+    text-align:center;
+    animation:fadeIn .8s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(25px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.header{
+    margin-bottom:24px;
+}
+
+.header h1{
+    font-size:28px;
+}
+
+.subtitle{
+    font-size:13px;
+    opacity:.75;
+    margin-top:4px;
+}
+
+.section-title{
+    margin-top:18px;
+    margin-bottom:10px;
+    font-size:14px;
+    letter-spacing:1px;
+    color:#00ffe7;
+}
+
+.divider{
+    height:1px;
+    background:rgba(255,255,255,0.15);
+    margin-bottom:18px;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    margin:10px 0;
+    border:none;
+    border-radius:14px;
+    font-size:16px;
+    outline:none;
+    background:rgba(255,255,255,0.16);
+    color:white;
+    transition:.25s;
+}
+
+input:focus{
+    background:rgba(255,255,255,0.22);
+    transform:scale(1.02);
+}
+
+input::placeholder{
+    color:#ddd;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:16px;
+    font-size:18px;
+    font-weight:bold;
+    background:linear-gradient(45deg,#00ffe7,#ff00e0);
+    color:black;
+    cursor:pointer;
+    margin-top:14px;
+    transition:.25s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 10px 25px rgba(0,255,231,0.35);
+}
+
+.result{
+    margin-top:24px;
+    font-size:17px;
+    line-height:1.7;
+    font-weight:600;
+}
+
+.footer{
+    margin-top:30px;
+    font-size:14px;
+    opacity:.9;
+}
+
+.insta-link{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    text-decoration:none;
+    color:#fff;
+    font-weight:bold;
+    transition:.25s;
+}
+
+.insta-link:hover{
+    color:#ff4fd8;
+    transform:scale(1.08);
+}
+
+.instagram-icon{
+    width:18px;
+    height:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>📊 Attendance Calculator</h1>
+        <div class="subtitle">Smart • Fast • Accurate</div>
+    </div>
+
+    <div class="section-title">✏️ FILL ATTENDANCE DETAILS</div>
+    <div class="divider"></div>
+
+    <input type="number" id="total" placeholder="Total Classes">
+    <input type="number" id="attended" placeholder="Classes Attended">
+    <input type="number" id="required" placeholder="Required Attendance %">
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="result" id="result"></div>
+
+    <div class="footer">
+        Made by 
+        <a class="insta-link" href="https://www.instagram.com/SEHRAJ_KHAN_92/" target="_blank">
+            <svg class="instagram-icon" viewBox="0 0 24 24">
+                <defs>
+                    <linearGradient id="instaGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#f09433"/>
+                        <stop offset="25%" stop-color="#e6683c"/>
+                        <stop offset="50%" stop-color="#dc2743"/>
+                        <stop offset="75%" stop-color="#cc2366"/>
+                        <stop offset="100%" stop-color="#bc1888"/>
+                    </linearGradient>
+                </defs>
+                <path fill="url(#instaGradient)" d="M7.75 2C4.574 2 2 4.574 2 7.75v8.5C2 19.426 4.574 22 7.75 22h8.5C19.426 22 22 19.426 22 16.25v-8.5C22 4.574 19.426 2 16.25 2h-8.5zm8.5 2c2.071 0 3.75 1.679 3.75 3.75v8.5c0 2.071-1.679 3.75-3.75 3.75h-8.5C5.679 20 4 18.321 4 16.25v-8.5C4 5.679 5.679 4 7.75 4h8.5zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6zm4.5-.75a1 1 0 100 2 1 1 0 000-2z"/>
+            </svg>
+            @SEHRAJ_KHAN_92
+        </a>
+    </div>
+
+</div>
+
+<script>
+function calculate(){
+    let total=Number(document.getElementById("total").value);
+    let attended=Number(document.getElementById("attended").value);
+    let required=Number(document.getElementById("required").value);
+    let result=document.getElementById("result");
+
+    if(total<=0 || attended<0 || required<=0){
+        result.innerHTML="⚠️ Please enter valid values";
+        return;
+    }
+
+    if(attended>total){
+        result.innerHTML="⚠️ Attended cannot exceed total";
+        return;
+    }
+
+    let percent=(attended/total)*100;
+
+    let needed=Math.ceil(((required/100)*total)-attended);
+    if(needed<0) needed=0;
+
+    let bunk=Math.floor(((attended*100)/required)-total);
+    if(bunk<0) bunk=0;
+
+    result.innerHTML=
+        "📈 Current Attendance: "+percent.toFixed(2)+"%<br>"+
+        "🎯 Classes needed to reach required %: "+needed+"<br>"+
+        "😎 You can bunk: "+bunk;
+}
+</script>
+
+</body>
+</html>
